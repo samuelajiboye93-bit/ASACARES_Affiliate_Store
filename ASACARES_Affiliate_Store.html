@@ -447,6 +447,196 @@
         display: block;
         transition: transform 0.35s ease;
       }
+      .gallery-trigger {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        z-index: 2;
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        border-radius: 999px;
+        padding: 7px 10px;
+        background: rgba(35, 21, 66, 0.78);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.1px;
+        backdrop-filter: blur(8px);
+      }
+      .gallery-trigger:hover {
+        background: var(--purple-dark);
+      }
+      .gallery-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 75;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: rgba(16, 10, 31, 0.76);
+      }
+      .gallery-overlay.open {
+        display: flex;
+      }
+      .gallery-dialog {
+        width: min(820px, 100%);
+        max-height: 94vh;
+        overflow: auto;
+        border-radius: 20px;
+        background: #fff;
+        padding: 19px;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+      }
+      .gallery-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 14px;
+      }
+      .gallery-head h3 {
+        margin: 5px 0 0;
+        color: var(--ink);
+        font-size: 19px;
+        line-height: 1.3;
+      }
+      .gallery-stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 250px;
+        height: min(56vh, 520px);
+        overflow: hidden;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #f5f1ff, #ebe5f8);
+      }
+      .gallery-stage img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .gallery-nav {
+        position: absolute;
+        z-index: 2;
+        top: 50%;
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        transform: translateY(-50%);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        background: rgba(35, 21, 66, 0.78);
+        color: #fff;
+        font-size: 22px;
+        line-height: 1;
+      }
+      .gallery-nav:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .gallery-prev {
+        left: 12px;
+      }
+      .gallery-next {
+        right: 12px;
+      }
+      .gallery-counter {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        border-radius: 30px;
+        padding: 6px 10px;
+        background: rgba(35, 21, 66, 0.78);
+        color: white;
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .gallery-thumbs {
+        display: flex;
+        gap: 9px;
+        overflow-x: auto;
+        padding: 13px 1px 4px;
+      }
+      .gallery-thumb {
+        flex: 0 0 68px;
+        width: 68px;
+        height: 68px;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: white;
+        overflow: hidden;
+      }
+      .gallery-thumb.active {
+        border: 2px solid var(--purple);
+        padding: 2px;
+        box-shadow: 0 0 0 3px rgba(86, 50, 197, 0.1);
+      }
+      .gallery-thumb img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        border-radius: 7px;
+      }
+      .gallery-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-top: 1px solid var(--line);
+        padding-top: 13px;
+        margin-top: 10px;
+      }
+      .gallery-price {
+        color: var(--purple);
+        font-size: 18px;
+        font-weight: 900;
+      }
+      .gallery-add {
+        border: 0;
+        border-radius: 11px;
+        padding: 11px 16px;
+        color: white;
+        background: var(--purple);
+        font-size: 12px;
+        font-weight: 850;
+      }
+      .gallery-add:hover {
+        background: var(--purple-dark);
+      }
+      .toast {
+        z-index: 90;
+      }
+      @media (max-width: 520px) {
+        .gallery-overlay {
+          padding: 9px;
+        }
+        .gallery-dialog {
+          padding: 13px;
+          border-radius: 16px;
+        }
+        .gallery-stage {
+          min-height: 220px;
+          height: 48vh;
+        }
+        .gallery-thumb {
+          flex-basis: 58px;
+          width: 58px;
+          height: 58px;
+        }
+        .gallery-head h3 {
+          font-size: 16px;
+        }
+        .gallery-footer {
+          align-items: stretch;
+        }
+        .gallery-add {
+          padding: 10px 12px;
+        }
+      }
       .product-card:hover .product-image img {
         transform: scale(1.04);
       }
@@ -1482,8 +1672,8 @@
           <div class="section-kicker">The ASACARES collection</div>
           <h2>Good finds, gathered for you.</h2>
           <p class="section-sub">
-            Explore the collection below. Real product links and live
-            prices are added by the store owner.
+            Explore the collection below. Real product links and live prices are
+            added by the store owner.
           </p>
         </div>
         <div class="search-sort">
@@ -1542,10 +1732,10 @@
           <div class="section-kicker">A simple way to shop</div>
           <h2>Build your cart here.<br />Buy on AliExpress.</h2>
           <p>
-            Keep your favourite finds together in your ASACARES cart. When you
-            are ready, open each product using its tracked AliExpress link and
-            complete payment on AliExpress. The seller manages fulfilment and
-            delivery.
+            Keep your favourite finds together in your ASACARES cart. Open each
+            tracked AliExpress product link in the same popup window, add your
+            selected items to your AliExpress cart, and complete payment there.
+            Your ASACARES tab stays open while you shop.
           </p>
         </div>
         <div class="steps">
@@ -1561,8 +1751,8 @@
           </div>
           <div class="step">
             <div class="step-num">3</div>
-            <strong>Shop on AliExpress</strong
-            ><span>Open each product link and pay on AliExpress.</span>
+            <strong>Checkout in the popup</strong
+            ><span>AliExpress opens in a separate window while ASACARES stays open.</span>
           </div>
         </div>
       </section>
@@ -1570,7 +1760,7 @@
         <strong>Affiliate disclosure:</strong> ASACARES may earn a commission
         when you make a qualifying purchase through a tracked AliExpress link.
         This does not increase your price. Payments, final prices, shipping,
-        returns and delivery are handled by AliExpress and its sellers. 
+        returns and delivery are handled by AliExpress and its sellers.
       </div>
     </main>
 
@@ -1613,11 +1803,64 @@
             class="owner-setup-link"
             href="#"
             id="openSetup"
-            ></a
-          >
+          ></a>
         </p>
       </div>
     </footer>
+
+    <div class="gallery-overlay" id="galleryOverlay" aria-hidden="true">
+      <section
+        class="gallery-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="galleryTitle"
+      >
+        <div class="gallery-head">
+          <div>
+            <div class="product-category" id="galleryCategory"></div>
+            <h3 id="galleryTitle">Product photos</h3>
+          </div>
+          <button
+            class="close-btn"
+            id="closeGallery"
+            aria-label="Close product photos"
+          >
+            ×
+          </button>
+        </div>
+        <div class="gallery-stage">
+          <button
+            class="gallery-nav gallery-prev"
+            id="galleryPrev"
+            type="button"
+            aria-label="Previous photo"
+          >
+            ‹
+          </button>
+          <img id="galleryMainImage" src="" alt="" />
+          <button
+            class="gallery-nav gallery-next"
+            id="galleryNext"
+            type="button"
+            aria-label="Next photo"
+          >
+            ›
+          </button>
+          <span class="gallery-counter" id="galleryCounter">1 / 1</span>
+        </div>
+        <div
+          class="gallery-thumbs"
+          id="galleryThumbs"
+          aria-label="Product photo thumbnails"
+        ></div>
+        <div class="gallery-footer">
+          <span class="gallery-price" id="galleryPrice"></span>
+          <button class="gallery-add" id="galleryAddToCart" type="button">
+            Add to cart
+          </button>
+        </div>
+      </section>
+    </div>
 
     <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
       <aside
@@ -1649,16 +1892,20 @@
           <p class="cart-note">
             Your subtotal is an estimate based on the example prices shown here.
             AliExpress confirms the final product price, shipping and payment.
-            <strong>Each item opens separately</strong> on AliExpress; this cart
-            is a shortlist, not a single AliExpress order.
+            <strong>AliExpress product links open in a separate popup window.</strong>
+            The same window is reused for each product link. Add your items to
+            the AliExpress cart and pay there; this ASACARES cart is a shortlist,
+            not a confirmed AliExpress order. On some mobile browsers, popups may
+            appear as a full-screen view or a separate tab.
           </p>
           <button class="checkout-btn" id="checkoutBtn" disabled>
-            Review AliExpress shop links
+            Show AliExpress product links
           </button>
           <div class="affiliate-links" id="affiliateLinks">
             <p>
-              Open each product below to shop through its affiliate link.
-              Purchases are completed separately on AliExpress.
+              Open each tracked product link in the AliExpress popup window.
+              Add the products to your AliExpress cart there and complete payment
+              on AliExpress. Keep this ASACARES tab open.
             </p>
             <div id="affiliateLinkList"></div>
           </div>
@@ -1718,29 +1965,39 @@
             product is one entry in that list.
           </li>
           <li>
-            Replace each sample product’s name, price, image URL and
-            <strong>affiliateUrl</strong> with your real product details. Use
-            the tracked link supplied by AliExpress, not an ordinary product
-            URL.
+            Replace each sample product’s name, price, image URLs and
+            <strong>affiliateUrl</strong> with your real product details. Add
+            several image URLs in the product’s <strong>images</strong> array to
+            give shoppers a photo gallery. Use the tracked link supplied by
+            AliExpress, not an ordinary product URL.
           </li>
           <li>
             Save the file and upload it to your hosting provider (for example,
             Netlify).
           </li>
         </ol>
-        <p><strong>Example product entry:</strong></p>
+        <p><strong>Example product entry with multiple photos:</strong></p>
         <div class="setup-code">
           { id: 101, name: "Your product name", category: "Tech", price: 18900,
           description: "A short product description", image:
-          "https://your-image-url.jpg", affiliateUrl:
+          "https://your-image-url-front.jpg", images: [
+          "https://your-image-url-front.jpg", "https://your-image-url-side.jpg",
+          "https://your-image-url-detail.jpg" ], affiliateUrl:
           "PASTE_YOUR_TRACKED_ALIEXPRESS_LINK_HERE" }
         </div>
         <p>
+          The first photo in <strong>images</strong> is shown on the product
+          card. Customers can select the photo badge to open the gallery, view
+          each image larger, and switch between thumbnail images. If you leave
+          out <strong>images</strong>, the existing <strong>image</strong> field
+          continues to work as a single-photo product.
+        </p>
+        <p>
           <strong>Before launch:</strong> update every demo name, category,
-          price, description and image; paste a valid tracked AliExpress link
-          into each <strong>affiliateUrl</strong>; verify each link and price;
-          and test the cart on a phone. The cart is a shortlist — customers pay
-          on AliExpress.
+          price, description and product photo gallery; paste a valid tracked
+          AliExpress link into each <strong>affiliateUrl</strong>; verify each
+          link and price; and test the cart on a phone. The cart is a shortlist
+          — customers pay on AliExpress.
         </p>
         <div class="setup-actions">
           <button class="primary-btn" id="doneSetup">Got it</button>
@@ -1755,6 +2012,7 @@
       - Replace these demo products with products you have selected on AliExpress.
       - Add the matching tracked AliExpress URL to each affiliateUrl field.
       - Update example prices and images before publishing.
+      - Add multiple product photos with images: ["photo-1.jpg", "photo-2.jpg"].
       - This static storefront does not collect payments or create AliExpress orders.
     */
       const CURRENCY = "NGN";
@@ -1769,8 +2027,12 @@
           price: 1607.02,
           description:
             "3 USB Car Charger PD QC3.0 USB C Car Phone Charger Type C Adapter for iPhone Samsung Huawei Xiaomi Quick Charge.",
-          image:
+          images: [
             "https://ae-pic-a1.aliexpress-media.com/kf/S05a41a778c6740439084249584bd7dfcv.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S2597d21eb9e64ca49cfecbe129d65939x.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sdbb7714cf5c748f49f8890f2d46f7237D.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd86f3c500cc848e6b12636a9d64e3467T.jpg",
+          ],
           tag: "Tech pick",
           affiliateUrl: "https://s.click.aliexpress.com/e/_c3vUK3Hs",
         },
@@ -1781,8 +2043,12 @@
           price: 1607.02,
           description:
             "Transparent Square Computer Glasses Frame Women Men Anti Blue Light Round Eyewear Blocking Glasses Optical Spectacle Eyeglass.",
-          image:
+          images: [
+            "https://ae-pic-a1.aliexpress-media.com/kf/S6141ae2c26a247e9b3bc02e568fa92e8b.jpg",
             "https://ae-pic-a1.aliexpress-media.com/kf/S3c1442f618364d4999f10c53e5836a5aa.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sb73e82df5e3f411abfc6054021e4dd051.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S81058ae4491f4ba1baa174e2c410a083f.jpg",
+          ],
           tag: "Style favourite",
           affiliateUrl: "https://s.click.aliexpress.com/e/_c3yL1tB8",
         },
@@ -1793,46 +2059,64 @@
           price: 1607.02,
           description:
             "T9 Vintage Men's Electric Hair Clipper Beard Trimmer/Rechargeable Hair Cutting Machine With Nose Hair Trimmer Kit Boyfriend Gift.",
-          image:
+          images: [
             "https://ae-pic-a1.aliexpress-media.com/kf/Sfd3278c1e6c84d07adccf055406a4b7f1.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S9dbfeb345dc443d0809fbc77837408940.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S14e3d602a8d54ca691b46b38dded660eD.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S3dd0d5fd90354ce2bfbd3e18d0bdc953d.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sa28941c3cc1e493d9cac5cfb0fe1ab8fe.jpg",
+          ],
           tag: "Nice Hair Cut",
           affiliateUrl: "https://s.click.aliexpress.com/e/_c4O9CEKI",
         },
         {
           id: 4,
-          name: "Insulated Water Bottle",
-          category: "Accessories",
-          price: 14500,
+          name: "Smart Watch",
+          category: "Tech & Accessories",
+          price: 1607.02,
           description:
-            "A reusable bottle to keep your favourite drink close at hand.",
-          image:
-            "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85",
+            "New Smart Watch For Men Wristwatch Women Fitness Sport Bracelet Bluetooth Connected Phone Player Music Control Digital Watches.",
+          images: [
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sa55f03d947244a6ab70162288d0d19e3Q.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sbde2314c54db464a981f7820add74a0aP.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sf19043f993c141b3ac27d46a799130fdY.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sa3c921fea1c44e6aa21ef4c99d9b6a57C.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sf2bb21b34ab841808bc106a516aed1d8t.jpg",
+          ],
           tag: "Everyday essential",
-          affiliateUrl: "",
+          affiliateUrl: "https://s.click.aliexpress.com/e/_c4sbsQKq",
         },
         {
           id: 5,
-          name: "Portable Mini Speaker",
+          name: "Pro Laptop",
           category: "Tech",
-          price: 21500,
+          price:  348548.88,
           description:
-            "A compact speaker for listening at home or while you are out.",
-          image:
-            "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85",
+            "Intel Core i9 10980HK 14.1 Inch Pro Laptop 8C 16T 2.4 5.3GHz 16MB 45W 32GB RAM 2TB M.2 SSD Gaming Notebook Fast New Black.",
+          images: [
+            "https://ae-pic-a1.aliexpress-media.com/kf/S7f82854242454f77969cacef89730d31t.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sfd0fcc19763c4cf5bd6a2a4d863a6fe4z.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S31f58630bb1343d4a6783d96027e1480v.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S1c3de44f7bd24602ac932be56e763c19c.jpg",
+          ],
           tag: "Tech pick",
-          affiliateUrl: "",
+          affiliateUrl: "https://s.click.aliexpress.com/e/_c3a5NEya",
         },
         {
           id: 6,
-          name: "Classic Everyday Sunglasses",
-          category: "Style",
-          price: 12000,
+          name: "Unisex Large Capacity Backpack",
+          category: "Travel",
+          price:  23264.16,
           description:
-            "A timeless finishing touch for casual everyday outfits.",
-          image:
-            "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85",
-          tag: "Style edit",
-          affiliateUrl: "",
+            "Unisex Large Capacity Backpack, Business Travel Laptop Bag, Multi-Compartment Design, Adjustable Straps, Ideal for Work Leisure.",
+          images: [
+            "https://ae-pic-a1.aliexpress-media.com/kf/S8e0d220eda7242f7b37361078615d895d.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S5fd6368795804c95b5194c673f711a12M.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S5d7a3657e16541b097b1a76617659a37B.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S06cb16de41ce4eb79b02ef47126c2d5bt.jpg",
+          ],
+          tag: "Everyday event",
+          affiliateUrl: " https://s.click.aliexpress.com/e/_c2yZ826I",
         },
         {
           id: 7,
@@ -1841,8 +2125,12 @@
           price: 8500,
           description:
             "A handy desk accessory for hands-free viewing and video calls.",
-          image:
-            "https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=900&q=85",
+          images: [
+            "https://image-link-front.jpg",
+            "https://image-link-side.jpg",
+            "https://image-link-back.jpg",
+            "https://image-link-detail.jpg",
+          ],
           tag: "Desk essential",
           affiliateUrl: "",
         },
@@ -1853,8 +2141,12 @@
           price: 27500,
           description:
             "A versatile watch style that pairs easily with everyday looks.",
-          image:
-            "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
+          images: [
+            "https://image-link-front.jpg",
+            "https://image-link-side.jpg",
+            "https://image-link-back.jpg",
+            "https://image-link-detail.jpg",
+          ],
           tag: "Style edit",
           affiliateUrl: "",
         },
@@ -1865,8 +2157,12 @@
           price: 29800,
           description:
             "A countertop-friendly blender concept for quick kitchen routines.",
-          image:
-            "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&q=85",
+          images: [
+            "https://image-link-front.jpg",
+            "https://image-link-side.jpg",
+            "https://image-link-back.jpg",
+            "https://image-link-detail.jpg",
+          ],
           tag: "Kitchen find",
           affiliateUrl: "",
         },
@@ -1986,12 +2282,33 @@
           price: 19800,
           description:
             "A wearable accessory concept for an active daily routine.",
-          image:
+
+          images: [
             "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=900&q=85",
-          tag: "Everyday essential",
+            "https://image-link-side.jpg",
+            "https://image-link-back.jpg",
+            "https://image-link-detail.jpg",
+          ],
+
           affiliateUrl: "",
         },
-        
+         {
+          id: 20,
+          name: "Everyday Fitness Band",
+          category: "Accessories",
+          price: 19800,
+          description:
+            "A wearable accessory concept for an active daily routine.",
+
+          images: [
+            "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=900&q=85",
+            "https://image-link-side.jpg",
+            "https://image-link-back.jpg",
+            "https://image-link-detail.jpg",
+          ],
+
+          affiliateUrl: "",
+        },
       ];
 
       const money = (value) =>
@@ -2004,8 +2321,13 @@
       let activeCategory = "All";
       let searchTerm = "";
       let toastTimer;
+      let galleryProduct = null;
+      let galleryIndex = 0;
 
       const productGrid = document.getElementById("productGrid");
+      const galleryOverlay = document.getElementById("galleryOverlay");
+      const galleryMainImage = document.getElementById("galleryMainImage");
+      const galleryThumbs = document.getElementById("galleryThumbs");
       const cartOverlay = document.getElementById("cartOverlay");
       const cartItems = document.getElementById("cartItems");
       const checkoutBtn = document.getElementById("checkoutBtn");
@@ -2025,6 +2347,90 @@
             })[char],
         );
       }
+      function getProductImages(product) {
+        const configured =
+          Array.isArray(product.images) && product.images.length
+            ? product.images
+            : [product.image];
+        const valid = configured
+          .filter(
+            (url) =>
+              typeof url === "string" && /^https?:\/\//i.test(url.trim()),
+          )
+          .map((url) => url.trim());
+        const unique = [...new Set(valid)];
+        if (unique.length) return unique;
+        return typeof product.image === "string" &&
+          /^https?:\/\//i.test(product.image.trim())
+          ? [product.image.trim()]
+          : [];
+      }
+      function openProductGallery(productId) {
+        const product = PRODUCTS.find((item) => item.id === Number(productId));
+        if (!product) return;
+        const images = getProductImages(product);
+        if (!images.length) {
+          showToast("No product photos have been added yet");
+          return;
+        }
+        galleryProduct = product;
+        galleryIndex = 0;
+        renderProductGallery();
+        galleryOverlay.classList.add("open");
+        galleryOverlay.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        document.getElementById("closeGallery").focus();
+      }
+      function renderProductGallery() {
+        if (!galleryProduct) return;
+        const images = getProductImages(galleryProduct);
+        if (!images.length) return;
+        galleryIndex = Math.max(0, Math.min(galleryIndex, images.length - 1));
+        const selected = images[galleryIndex];
+        galleryMainImage.src = selected;
+        galleryMainImage.alt =
+          galleryProduct.name + " photo " + (galleryIndex + 1);
+        galleryMainImage.onerror = () => {
+          galleryMainImage.alt = "This product photo could not be loaded";
+          galleryMainImage.removeAttribute("src");
+        };
+        document.getElementById("galleryTitle").textContent =
+          galleryProduct.name;
+        document.getElementById("galleryCategory").textContent =
+          galleryProduct.category || "Product";
+        document.getElementById("galleryPrice").textContent = money(
+          galleryProduct.price,
+        );
+        document.getElementById("galleryCounter").textContent =
+          `${galleryIndex + 1} / ${images.length}`;
+        document.getElementById("galleryPrev").disabled = images.length < 2;
+        document.getElementById("galleryNext").disabled = images.length < 2;
+        galleryThumbs.innerHTML = images
+          .map(
+            (url, index) => `
+          <button class="gallery-thumb ${index === galleryIndex ? "active" : ""}" type="button" data-gallery-index="${index}" aria-label="Show photo ${index + 1}" aria-pressed="${index === galleryIndex}">
+            <img src="${safeText(url)}" alt="${safeText(galleryProduct.name)} thumbnail ${index + 1}" loading="lazy" />
+          </button>
+        `,
+          )
+          .join("");
+      }
+      function stepGallery(direction) {
+        if (!galleryProduct) return;
+        const count = getProductImages(galleryProduct).length;
+        if (count < 2) return;
+        galleryIndex = (galleryIndex + direction + count) % count;
+        renderProductGallery();
+      }
+      function closeProductGallery() {
+        galleryOverlay.classList.remove("open");
+        galleryOverlay.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = cartOverlay.classList.contains("open")
+          ? "hidden"
+          : "";
+        galleryProduct = null;
+      }
+
       function loadCart() {
         try {
           const currentRaw = localStorage.getItem(CART_STORAGE_KEY);
@@ -2094,8 +2500,12 @@
         list.forEach((product) => {
           const card = document.createElement("article");
           card.className = "product-card";
+          const images = getProductImages(product);
+          const coverImage = images[0] || "";
+          const photoLabel =
+            images.length === 1 ? "View photo" : `View ${images.length} photos`;
           card.innerHTML = `
-          <div class="product-image"><img src="${safeText(product.image)}" alt="${safeText(product.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#eee8ff,#d8cdf6)'"></div>
+          <div class="product-image"><img src="${safeText(coverImage)}" alt="${safeText(product.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#eee8ff,#d8cdf6)'"><button class="gallery-trigger" type="button" data-gallery="${product.id}" aria-label="${safeText(photoLabel)} for ${safeText(product.name)}">▧ ${safeText(photoLabel)}</button></div>
           <div class="product-info"><div class="product-category">${safeText(product.category)}${product.tag ? " · " + safeText(product.tag) : ""}</div><h3 class="product-title">${safeText(product.name)}</h3><p class="product-desc">${safeText(product.description)}</p>
           <div class="product-bottom"><div class="price">${money(product.price)}<small>Price.</small></div><button class="add-btn" data-add="${product.id}" aria-label="Add ${safeText(product.name)} to cart" title="Add to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>`;
           productGrid.appendChild(card);
@@ -2121,6 +2531,32 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
       }
+      // Open AliExpress in one reusable popup window. The ASACARES page stays
+      // in its original tab; subsequent product links reuse the same window.
+      function openAliExpressPopup(url) {
+        if (!/^https:\/\//i.test(url || "")) {
+          showToast("This product does not have a valid AliExpress link yet");
+          return false;
+        }
+        const width = Math.min(1180, Math.max(900, window.screen.availWidth - 80));
+        const height = Math.min(850, Math.max(650, window.screen.availHeight - 100));
+        const left = Math.max(0, Math.round((window.screen.availWidth - width) / 2));
+        const top = Math.max(0, Math.round((window.screen.availHeight - height) / 2));
+        const features = `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`;
+        const popup = window.open(url, "asacaresAliExpressPopup", features);
+        if (!popup) {
+          showToast("AliExpress popup blocked. Allow popups for ASACARES, then try again.");
+          return false;
+        }
+        try {
+          popup.opener = null;
+          popup.focus();
+        } catch (error) {
+          // The AliExpress page can still load if the browser restricts focus.
+        }
+        return true;
+      }
+
       function renderCart() {
         document.getElementById("cartCount").textContent = cartQuantity();
         document.getElementById("cartSubtotal").textContent =
@@ -2139,13 +2575,13 @@
         cartItems.innerHTML = entries
           .map(
             (product) => `
-        <div class="cart-item"><img src="${safeText(product.image)}" alt="${safeText(product.name)}" onerror="this.style.visibility='hidden'"><div><div class="cart-item-title">${safeText(product.name)}</div><div class="cart-item-price">${money(product.price)} each</div><div class="quantity"><button data-qty="${product.id}" data-delta="-1" aria-label="Decrease quantity">−</button><span>${cart[product.id]}</span><button data-qty="${product.id}" data-delta="1" aria-label="Increase quantity">+</button></div></div><button class="remove-btn" data-remove="${product.id}" aria-label="Remove ${safeText(product.name)}" title="Remove"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button></div>`,
+        <div class="cart-item"><img src="${safeText(getProductImages(product)[0] || "")}" alt="${safeText(product.name)}" onerror="this.style.visibility='hidden'"><div><div class="cart-item-title">${safeText(product.name)}</div><div class="cart-item-price">${money(product.price)} each</div><div class="quantity"><button data-qty="${product.id}" data-delta="-1" aria-label="Decrease quantity">−</button><span>${cart[product.id]}</span><button data-qty="${product.id}" data-delta="1" aria-label="Increase quantity">+</button></div></div><button class="remove-btn" data-remove="${product.id}" aria-label="Remove ${safeText(product.name)}" title="Remove"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button></div>`,
           )
           .join("");
         affiliateLinkList.innerHTML = entries
           .map((product) => {
             const valid = hasAffiliateLink(product);
-            return `<div class="affiliate-link-row"><span>${safeText(product.name)} × ${cart[product.id]}</span>${valid ? `<a href="${safeText(product.affiliateUrl)}" target="_blank" rel="sponsored noopener noreferrer">Shop on AliExpress ↗</a>` : '<span style="color:#a39cab;font-size:10px;font-weight:700;text-align:right">Link not configured</span>'}</div>`;
+            return `<div class="affiliate-link-row"><span>${safeText(product.name)} × ${cart[product.id]}</span>${valid ? `<a href="${safeText(product.affiliateUrl)}" target="asacaresAliExpressPopup" rel="sponsored" data-aliexpress-popup>Open on AliExpress ↗</a>` : '<span style="color:#a39cab;font-size:10px;font-weight:700;text-align:right">Link not configured</span>'}</div>`;
           })
           .join("");
       }
@@ -2163,6 +2599,11 @@
         document.getElementById("openCart").focus();
       }
       productGrid.addEventListener("click", (event) => {
+        const galleryButton = event.target.closest("[data-gallery]");
+        if (galleryButton) {
+          openProductGallery(galleryButton.dataset.gallery);
+          return;
+        }
         const button = event.target.closest("[data-add]");
         if (!button) return;
         const id = Number(button.dataset.add);
@@ -2187,11 +2628,47 @@
           renderCart();
         }
       });
+      document
+        .getElementById("closeGallery")
+        .addEventListener("click", closeProductGallery);
+      document
+        .getElementById("galleryPrev")
+        .addEventListener("click", () => stepGallery(-1));
+      document
+        .getElementById("galleryNext")
+        .addEventListener("click", () => stepGallery(1));
+      galleryThumbs.addEventListener("click", (event) => {
+        const thumbnail = event.target.closest("[data-gallery-index]");
+        if (!thumbnail) return;
+        galleryIndex = Number(thumbnail.dataset.galleryIndex) || 0;
+        renderProductGallery();
+      });
+      document
+        .getElementById("galleryAddToCart")
+        .addEventListener("click", () => {
+          if (!galleryProduct) return;
+          const id = galleryProduct.id;
+          cart[id] = (Number(cart[id]) || 0) + 1;
+          saveCart();
+          renderCart();
+          showToast("Added to your ASACARES cart");
+        });
+      galleryOverlay.addEventListener("click", (event) => {
+        if (event.target === galleryOverlay) closeProductGallery();
+      });
+
       document.getElementById("openCart").addEventListener("click", openCart);
       document.getElementById("closeCart").addEventListener("click", closeCart);
       cartOverlay.addEventListener("click", (event) => {
         if (event.target === cartOverlay) closeCart();
       });
+      affiliateLinkList.addEventListener("click", (event) => {
+        const link = event.target.closest("[data-aliexpress-popup]");
+        if (!link) return;
+        event.preventDefault();
+        openAliExpressPopup(link.href);
+      });
+
       checkoutBtn.addEventListener("click", () => {
         affiliateLinks.classList.add("show");
         affiliateLinks.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2257,6 +2734,12 @@
         if (event.target === setupModal) setupModal.classList.remove("open");
       });
       document.addEventListener("keydown", (event) => {
+        if (galleryOverlay.classList.contains("open")) {
+          if (event.key === "Escape") closeProductGallery();
+          if (event.key === "ArrowLeft") stepGallery(-1);
+          if (event.key === "ArrowRight") stepGallery(1);
+          return;
+        }
         if (event.key === "Escape") {
           if (cartOverlay.classList.contains("open")) closeCart();
           if (setupModal.classList.contains("open"))
